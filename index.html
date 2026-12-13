@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>#069 House Prices Analysis — Intermediate</title>
+<link rel="stylesheet" href="style.css"></head><body>
+<header><svg class="logo" viewBox="0 0 64 64" role="img" aria-label="House prices logo"><path d="M8 30 L32 10 L56 30" fill="none" stroke="#f2c894" stroke-width="5"/><rect x="16" y="30" width="32" height="24" fill="#fdf6ec"/><path d="M20 46 L28 38 L36 42 L46 32" fill="none" stroke="#7a2e1d" stroke-width="4"/></svg>
+<div><div class="kicker">#069 · Intermediate</div><h1>House Prices Analysis</h1><div>Explore a sample dataset, fit a real regression, predict a price.</div></div></header>
+<main>
+<p class="note"><strong>Sample data:</strong> the 60 houses below are a <strong>synthetic sample dataset generated in this file</strong> (seeded, same every load) — not real listings or real market prices. The regression maths on it is real.</p>
+<section class="card"><h2>Filter the sample houses</h2>
+<div class="filters">
+<div><label for="locFilter">Location</label><select id="locFilter"><option value="">All locations</option><option>Suburb</option><option>City</option><option>Prime</option></select></div>
+<div><label for="minBeds">Min bedrooms</label><select id="minBeds"><option value="0">Any</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
+<div><label for="minPrice">Min price (₹ lakh)</label><input id="minPrice" type="number" min="0" placeholder="0"></div>
+<div><label for="maxPrice">Max price (₹ lakh)</label><input id="maxPrice" type="number" min="0" placeholder="Any"></div>
+</div><div class="err" id="filterError" role="alert"></div>
+<p id="stats"></p>
+<div class="scroll"><table><thead><tr><th>Location</th><th>Area (sq ft)</th><th>Beds</th><th>Baths</th><th>Age (yrs)</th><th>Price (₹ lakh)</th></tr></thead><tbody id="tableBody"></tbody></table></div>
+<p id="emptyState" class="empty" hidden>No houses match those filters. Widen the price range or clear a filter.</p>
+</section>
+<div class="grid">
+<section class="card"><h2>Area vs price</h2><canvas id="chart1" width="640" height="300"></canvas>
+<h2 style="margin-top:22px">Average price by location</h2><canvas id="chart2" width="640" height="300"></canvas></section>
+<section class="card"><h2>Regression model</h2><div id="modelOut"></div>
+<h2 style="margin-top:22px">Predict a price</h2>
+<label for="pArea">Area (sq ft)</label><input id="pArea" type="number" value="1500">
+<label for="pBed">Bedrooms</label><input id="pBed" type="number" value="3">
+<label for="pBath">Bathrooms</label><input id="pBath" type="number" value="2">
+<label for="pAge">Age (years)</label><input id="pAge" type="number" value="5">
+<label for="pLoc">Location</label><select id="pLoc"><option>Suburb</option><option selected>City</option><option>Prime</option></select>
+<div class="err" id="predError" role="alert"></div>
+<button id="predictBtn">Predict price</button>
+<p id="predOut"></p>
+</section></div></main>
+<footer>Built by MITHAIGHAR TOUFIQ</footer>
+<script src="script.js"></script></body></html>
